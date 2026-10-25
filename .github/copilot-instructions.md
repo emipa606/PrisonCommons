@@ -1,35 +1,43 @@
-# GitHub CoPilot Instructions for Prison Commons (Continued)
+# GitHub Copilot Instructions for Prison Commons (Continued) Mod
 
 ## Mod Overview and Purpose
-The "Prison Commons (Continued)" mod enhances the prison management experience in the game RimWorld. Originally developed by Ben Lubars, this updated version introduces the concept of "prison commons" areas, allowing mod users to mark any enclosed gather spot (such as a table, sculpture, or campfire) as a place where prisoners can freely mingle. This feature integrates these spots into the prison environment, providing more controlled interactions and reducing issues related to high door counts during prison breaks.
+Prison Commons (Continued) is an update to Ben Lubar's original Prison Commons mod for the RimWorld game. This mod allows players to designate any enclosed Gather Spot (such as tables, sculptures, campfires, etc.) as a prison commons area. Prison commons areas function as part of the prison, enabling prisoners to freely enter through doors.
 
 ## Key Features and Systems
-- **Prison Commons Areas:** Transform areas with gather spots into parts of a prison where prisoners can move freely. This reduces the reliance on multiple doors and alleviates prison break issues.
-- **Prisoner Movement:** Enhances prisoner AI to recognize prison commons as accessible areas.
-- **Compatibility and Extensions:** Works in harmony with other mods for a seamless experience. Integrates prison management tools for improved gameplay.
+- **Prison Commons Areas**: Designate enclosed Gather Spots as prison commons areas.
+- **Free Prisoner Movement**: Prisoners can enter and exit designated prison commons areas through doors without restriction.
+- **Compatibility**: Works with UnlimitedHugs.HugsLib for enhanced modding capabilities.
+- **Harmony Patching**: Utilizes Harmony to patch core RimWorld functionalities to integrate with prison commons areas.
 
 ## Coding Patterns and Conventions
-- **File Naming:** The filenames reflect their function and are typically in the format `<ClassPurpose>_<MethodPurpose>.cs` (e.g., `Building_Door_PawnCanOpen.cs`).
-- **Class Structure:** All classes are static or internal where appropriate, signifying their utility-focused role within the mod’s workflow.
-- **Method Conventions:** Methods follow clear naming practices to denote their role or action, making the mod’s function easy to navigate (e.g., `TryMakeJob`, `InitiatePrisonBreakMtbDays`).
+- **C# Classes**: The mod is primarily written in C# and follows the Object-Oriented Programming (OOP) paradigm.
+- **XML Configuration**: XML files are used to define patches and dependencies.
+- **Harmony Patches**: Postfix patches are used to modify existing RimWorld functionality.
+- **Modding Best Practices**: Adheres to RimWorld modding best practices, including using Harmony for patching and HugsLib for compatibility.
 
 ## XML Integration
-The configuration and management of object properties and game integration are defined through XML files. Pay close attention to how XML elements correspond to game objects in the C# code:
-- **Data Definitions:** Use XML files to define new game entities and attributes that are accessed by C# logic.
-- **Mod Extensions:** Extend existing game behaviors using XML-backed configuration files to maintain flexibility and minimal redundancy in the code.
+- **Patches.xml**: Contains Harmony patch definitions.
+- **About.xml**: Contains mod metadata and dependencies, including UnlimitedHugs.HugsLib.
 
 ## Harmony Patching
-Harmony is used extensively to integrate the mod’s features into RimWorld’s existing codebase:
-- **Patch Classes:** Use Harmony’s `PatchAll` method in static classes to modify game methods with care.
-- **Method Prefix and Postfix:** Employ prefixes and postfixes to enhance or modify existing methods without replacing them entirely. This approach ensures compatibility with other mods.
+- **WorkGiver_Warden_TakeToBed_TryMakeJob**: Postfix patch to modify the behavior of the `TryMakeJob` method in the `WorkGiver_Warden_TakeToBed` class.
+- **WorkGiver_Warden_ShouldSkip**: Postfix patch to modify the behavior of the `ShouldSkip` method in the `WorkGiver_Warden_ShouldSkip` class.
+- **Building_Door_PawnCanOpen**: Postfix patch to modify the behavior of the `PawnCanOpen` method in the `Building_Door` class.
 
 ## Suggestions for Copilot
-- **Anticipate Common Patterns:** Utilize existing class and method structures to expand the codebase efficiently. Copilot can suggest code that adheres to current patterns and naming conventions.
-- **XML Snippets:** Use Copilot to generate XML snippets for alignment with C# methods, ensuring seamless integration and maintaining overall organization.
-- **Patch Example Suggestions:** When using Harmony, leverage Copilot to create example patch methods that demonstrate the correct usage of prefixes, postfixes, and transpilers.
-- **Error Handling Tips:** Include practical suggestions for tracing and handling errors through robust logging and testing with isolated mod environments before integration. 
+- **XML Configuration**: When working with XML files, ensure that the structure follows RimWorld's conventions and that all required attributes are included.
+- **Harmony Patches**: When creating Harmony patches, use postfix patches to modify existing methods. Ensure that the patch logic is correct and does not interfere with other mod functionalities.
+- **Modding Best Practices**: Follow RimWorld's modding best practices, including using Harmony for patching and HugsLib for compatibility.
+- **Code Organization**: Organize code into logical classes and methods, ensuring that each class has a single responsibility.
+- **Testing**: Test the mod thoroughly in various scenarios to ensure that it functions as intended and does not cause any issues with other mods.
 
-By following this comprehensive guide, you can use GitHub Copilot to efficiently generate and maintain code for the "Prison Commons (Continued)" mod while ensuring high compatibility and functionality within the RimWorld ecosystem.
+## Additional Resources
+- [RimWorld Modding Documentation](https://rimworldwiki.com/wiki/Modding)
+- [Harmony Documentation](https://github.com/pardeike/Harmony)
+- [Discord Support Channel](https://discord.gg/your-discord-channel)
+- [Log Uploader](https://rimworldwiki.com/wiki/Log_uploader)
+
+By following these instructions, developers can contribute to the Prison Commons (Continued) mod and ensure that their code aligns with the mod's purpose and functionality.
 
 ## Project Solution Guidelines
 - Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
@@ -38,3 +46,11 @@ By following this comprehensive guide, you can use GitHub Copilot to efficiently
 - When making functional changes in this mod, ensure the documented features stay in sync with implementation; use the in-solution `.github` copy as the primary file.
 - In the solution is also a project called Assembly-CSharp, containing a read-only version of the decompiled game source, for reference and debugging purposes.
 - For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
+
+
+## Hard rules (must follow)
+- Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
+- Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
+- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
+- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
+

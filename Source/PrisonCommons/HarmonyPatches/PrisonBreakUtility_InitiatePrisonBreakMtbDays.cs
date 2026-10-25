@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using HarmonyLib;
 using RimWorld;
@@ -105,11 +106,11 @@ internal static class PrisonBreakUtility_InitiatePrisonBreakMtbDays
                     continue;
                 }
 
-                foreach (var neighbor in other.Neighbors)
+                foreach (var neighborRoom in other.Neighbors.Select(neighbor => neighbor.Room))
                 {
-                    if (neighbor.Room.IsPrisonCell)
+                    if (neighborRoom.IsPrisonCell)
                     {
-                        count += countDoorsCombined(___tmpRegions, neighbor.Room);
+                        count += countDoorsCombined(___tmpRegions, neighborRoom);
                     }
                     else
                     {

@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
@@ -23,14 +24,14 @@ public static class PrisonCommons
             return false; // room must be enclosed
         }
 
-        foreach (var comp in comps)
+        foreach (var parent in comps.Select(comp => comp.parent))
         {
-            if (!comp.parent.Spawned || comp.parent.Map != room.Map)
+            if (!parent.Spawned || parent.Map != room.Map)
             {
                 continue;
             }
 
-            if (room == comp.parent.GetRoom())
+            if (room == parent.GetRoom())
             {
                 return true;
             }
@@ -74,10 +75,8 @@ public static class PrisonCommons
         while (doorQueue.Count != 0)
         {
             var door = doorQueue.Dequeue();
-            foreach (var neighbor in door.Districts[0].Regions[0].Neighbors)
+            foreach (var neighborRoom in door.Districts[0].Regions[0].Neighbors.Select(neighbor => neighbor.Room))
             {
-                var neighborRoom = neighbor.Room;
-
                 if (neighborRoom == prisonerBedroom || IsPrisonCommons(neighborRoom))
                 {
                     if (firstMatchingRoom is null)
