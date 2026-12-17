@@ -1,43 +1,79 @@
-# GitHub Copilot Instructions for Prison Commons (Continued) Mod
+# GitHub Copilot Instructions for Prison Commons (Continued)
 
 ## Mod Overview and Purpose
-Prison Commons (Continued) is an update to Ben Lubar's original Prison Commons mod for the RimWorld game. This mod allows players to designate any enclosed Gather Spot (such as tables, sculptures, campfires, etc.) as a prison commons area. Prison commons areas function as part of the prison, enabling prisoners to freely enter through doors.
+
+**Prison Commons (Continued)** is a mod for the game **RimWorld**. It is an update and continuation of Ben Lubars' original mod, enhancing the management of prison areas within the game. The primary purpose of this mod is to allow players to define any enclosed **Gather Spot** (such as tables, sculptures, or campfires) as a prison commons area. These designated areas act as part of the prison, enabling prisoners to freely enter through doors, thereby improving the overall management of prisoners within the game.
 
 ## Key Features and Systems
-- **Prison Commons Areas**: Designate enclosed Gather Spots as prison commons areas.
-- **Free Prisoner Movement**: Prisoners can enter and exit designated prison commons areas through doors without restriction.
-- **Compatibility**: Works with UnlimitedHugs.HugsLib for enhanced modding capabilities.
-- **Harmony Patching**: Utilizes Harmony to patch core RimWorld functionalities to integrate with prison commons areas.
+
+### Main Features
+
+1. **Prison Commons Areas**: Players can mark any enclosed Gather Spot as a prison commons area, allowing prisoners to access it freely.
+2. **Enhanced Prison Management**: By designating areas as prison commons, players can better control the behavior and movement of prisoners, reducing the likelihood of prison breaks.
+
+### Systems Implemented
+
+1. **Component System (`CompPrisonCommons`)**: This component is attached to Gather Spots to mark them as prison commons areas. It includes methods for managing the component's state and interactions.
+2. **Harmony Patching**: The mod uses Harmony patching to modify the behavior of existing game methods, such as:
+   - **`WorkGiver_Warden_TakeToBed_TryMakeJob`**: Adjusts the logic for assigning prisoners to beds.
+   - **`Building_Door_PawnCanOpen`**: Modifies door-opening logic for pawns. Its doorway checks look up bed rooms without rebuilding dirty regions, avoiding region regeneration from pathfinding worker threads.
+   - **`PrisonBreakUtility_InitiatePrisonBreakMtbDays`**: Adjusts the frequency of prison breaks based on the number of doors.
+   - **`WorkGiver_Warden_ShouldSkip`**: Modifies the logic for skipping certain work assignments for wardens.
 
 ## Coding Patterns and Conventions
-- **C# Classes**: The mod is primarily written in C# and follows the Object-Oriented Programming (OOP) paradigm.
-- **XML Configuration**: XML files are used to define patches and dependencies.
-- **Harmony Patches**: Postfix patches are used to modify existing RimWorld functionality.
-- **Modding Best Practices**: Adheres to RimWorld modding best practices, including using Harmony for patching and HugsLib for compatibility.
 
-## XML Integration
-- **Patches.xml**: Contains Harmony patch definitions.
-- **About.xml**: Contains mod metadata and dependencies, including UnlimitedHugs.HugsLib.
+### C# Coding Conventions
+
+1. **Namespaces**: All C# files are organized within the `PrisonCommons` namespace.
+2. **Classes and Members**: Class and member names are PascalCase, following standard C# naming conventions.
+3. **Modular Design**: The mod is designed in a modular fashion, with each feature implemented in its own class or file. For example:
+   - **`CompPrisonCommons.cs`**: Contains the main component for managing prison commons areas.
+   - **Harmony Patches**: Each patch is encapsulated in its own class, such as `Building_Door_PawnCanOpen.cs` and `WorkGiver_Warden_TakeToBed_TryMakeJob.cs`.
+
+### XML Integration
+
+1. **About.xml**: Contains metadata about the mod, including its name, author, and dependencies.
+2. **Patches.xml**: Contains XML definitions for Harmony patches, specifying which methods to patch and the corresponding patch classes.
 
 ## Harmony Patching
-- **WorkGiver_Warden_TakeToBed_TryMakeJob**: Postfix patch to modify the behavior of the `TryMakeJob` method in the `WorkGiver_Warden_TakeToBed` class.
-- **WorkGiver_Warden_ShouldSkip**: Postfix patch to modify the behavior of the `ShouldSkip` method in the `WorkGiver_Warden_ShouldSkip` class.
-- **Building_Door_PawnCanOpen**: Postfix patch to modify the behavior of the `PawnCanOpen` method in the `Building_Door` class.
+
+### Overview
+
+Harmony is a popular library used for patching existing methods in RimWorld mods. **Prison Commons (Continued)** utilizes Harmony to modify the behavior of various game methods, enhancing the mod's functionality.
+
+### Key Harmony Patches
+
+1. **`WorkGiver_Warden_TakeToBed_TryMakeJob.cs`**
+   - **Patch Method**: `Postfix`
+   - **Purpose**: Adjusts the logic for assigning prisoners to beds, ensuring they are appropriately placed within prison commons areas.
+
+2. **`Building_Door_PawnCanOpen.cs`**
+   - **Patch Method**: `Postfix`
+   - **Purpose**: Modifies the door-opening logic for pawns, allowing prisoners to access designated prison commons areas.
+
+3. **`PrisonBreakUtility_InitiatePrisonBreakMtbDays.cs`**
+   - **Patch Method**: `Prefix`
+   - **Purpose**: Adjusts the frequency of prison breaks based on the number of doors, reducing the likelihood of breakouts.
+
+4. **`WorkGiver_Warden_ShouldSkip.cs`**
+   - **Patch Method**: `Postfix`
+   - **Purpose**: Modifies the logic for skipping certain work assignments for wardens, optimizing the management of prison areas.
 
 ## Suggestions for Copilot
-- **XML Configuration**: When working with XML files, ensure that the structure follows RimWorld's conventions and that all required attributes are included.
-- **Harmony Patches**: When creating Harmony patches, use postfix patches to modify existing methods. Ensure that the patch logic is correct and does not interfere with other mod functionalities.
-- **Modding Best Practices**: Follow RimWorld's modding best practices, including using Harmony for patching and HugsLib for compatibility.
-- **Code Organization**: Organize code into logical classes and methods, ensuring that each class has a single responsibility.
-- **Testing**: Test the mod thoroughly in various scenarios to ensure that it functions as intended and does not cause any issues with other mods.
 
-## Additional Resources
-- [RimWorld Modding Documentation](https://rimworldwiki.com/wiki/Modding)
-- [Harmony Documentation](https://github.com/pardeike/Harmony)
-- [Discord Support Channel](https://discord.gg/your-discord-channel)
-- [Log Uploader](https://rimworldwiki.com/wiki/Log_uploader)
+To enhance the effectiveness of GitHub Copilot in this mod project, consider the following suggestions:
 
-By following these instructions, developers can contribute to the Prison Commons (Continued) mod and ensure that their code aligns with the mod's purpose and functionality.
+1. **Contextual Prompts**: When asking Copilot for help, provide context about the specific feature or system you are working on. For example, if you need help with a Harmony patch, specify the method you are patching and the desired behavior.
+
+2. **Code Snippets**: Use code snippets from existing files in the mod as references. Copilot can generate similar code patterns based on these examples.
+
+3. **Testing and Validation**: After generating code with Copilot, thoroughly test the code to ensure it behaves as expected. Harmony patches, in particular, can have significant impacts on game functionality and should be tested rigorously.
+
+4. **Documentation**: Keep documentation up-to-date with any changes or new features introduced by Copilot. This will help maintain clarity and consistency within the mod.
+
+5. **Community Feedback**: Engage with the RimWorld modding community for feedback on your use of Copilot. Sharing your experiences can help others learn and improve their own modding practices.
+
+By following these guidelines, you can effectively utilize GitHub Copilot to enhance the development of **Prison Commons (Continued)** and improve your overall modding experience in RimWorld.
 
 ## Project Solution Guidelines
 - Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
@@ -48,9 +84,19 @@ By following these instructions, developers can contribute to the Prison Commons
 - For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
 
 
+## Temporary files
+
+- Do not create temporary files, build output, test artifacts, or Copilot session
+  folders inside the mod root.
+- Store temporary artifacts under `%USERPROFILE%\CopilotTemp\[modname]`.
+- Direct build and test output there as well, without changing project settings.
+- Clean up task-specific temporary artifacts when finished.
+
 ## Hard rules (must follow)
 - Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
 - Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
-- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
-- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
+- Use SonarQubeMCP to query SonarQube issues and quality gates for this project before addressing SonarQube findings.
+- Use RimworldMCP to inspect RimWorld logs, exceptions, loaded mods, and game definitions when relevant.
+- Use ModIssuesMCP's `get_mod_issues` tool to retrieve this mod's Trello issues when requested. Pass the absolute mod root containing `About\About.xml` as `mod_path`, not the `Source` folder; if unsure, ask the user. Check the freshness metadata; cached issues may not be current.
+- MCP tools may require enabling or approval in Visual Studio. Report unavailable tools or errors rather than guessing results.
 

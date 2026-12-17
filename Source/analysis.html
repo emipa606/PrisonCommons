@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Prison Commons (Continued) analysis</title>
+</head>
+<body>
+<h1>Prison Commons (Continued) analysis</h1>
+<h3 id="card-backed-quick-wins">Card-backed quick wins</h3>
+<ol>
+<li><strong>Priority: High</strong>
+<ul>
+<li><strong>Title:</strong> PrisonCommons - 1.7: IsAllowedDoorway rebuilds regions on a pathfinding worker thread (&quot;Collection was modified&quot;, then null regions)</li>
+<li><strong>Implementation Idea:</strong> Ensure that region rebuilds are not initiated on pathfinding worker threads. Instead, schedule the rebuilds on the main thread using <code>Find.Map.regionGrid.NeedsRebuild = true;</code> and handle them during the next map update.</li>
+<li><strong>Confidence:</strong> High</li>
+<li><strong>Source:</strong> Trello card <a href="https://trello.com/c/WZ0o26bx">Trello Card</a></li>
+</ul>
+</li>
+</ol>
+<h3 id="semantic-summary-suggestions-no-trello-cards">Semantic-summary suggestions (no Trello cards)</h3>
+<ol>
+<li><strong>Priority: Medium</strong>
+<ul>
+<li><strong>Title:</strong> Improve logging for region rebuild issues</li>
+<li><strong>Implementation Idea:</strong> Add logging to track when region rebuilds are initiated and on which threads, to help diagnose similar issues in the future.</li>
+<li><strong>Confidence:</strong> Medium</li>
+<li><strong>Supporting Code Context:</strong> <code>CompPrisonCommons.cs</code> and <code>Building_Door_PawnCanOpen.cs</code> both modify regions. Logging these actions could provide insights.</li>
+<li><strong>Uncertainty:</strong> The exact timing and conditions of region rebuilds are not fully understood from the provided context.</li>
+</ul>
+</li>
+</ol>
+<h3 id="deferred-work-section">Deferred-work section</h3>
+<ol>
+<li><strong>Priority: Low</strong>
+<ul>
+<li><strong>Title:</strong> Evaluate and refactor region rebuild logic</li>
+<li><strong>Implementation Idea:</strong> Review the region rebuild logic to ensure thread safety and minimize race conditions. This may involve rethinking how and when regions are rebuilt.</li>
+<li><strong>Confidence:</strong> Low</li>
+<li><strong>Source:</strong> Semantic summary (no Trello card)</li>
+<li><strong>Uncertainty:</strong> The current logic for region rebuilds is not fully understood, making it difficult to refactor without introducing new issues.</li>
+</ul>
+</li>
+</ol>
+<p>If none of the provided issues or suggestions can be implemented quickly, say so plainly.</p>
+
+</body>
+</html>

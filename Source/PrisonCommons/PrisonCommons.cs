@@ -65,7 +65,22 @@ public static class PrisonCommons
         }
 
         var prisonerBed = p.ownership.OwnedBed;
-        var prisonerBedroom = prisonerBed?.GetRoom();
+        Room prisonerBedroom = null;
+        if (prisonerBed is { Spawned: true } && prisonerBed.Map == room.Map)
+        {
+            var bedRegion = prisonerBed.Map.regionGrid.GetRegionAt_NoRebuild_InvalidAllowed(prisonerBed.Position);
+            if (bedRegion is not { valid: true } || bedRegion.Room == null)
+            {
+                return false;
+            }
+
+            prisonerBedroom = bedRegion.Room;
+        }
+
+        if (prisonerBedroom == null)
+        {
+            return false;
+        }
 
         Room firstMatchingRoom = null;
         HashSet<Room> seenDoors = [room];
